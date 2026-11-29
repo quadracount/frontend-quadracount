@@ -55,6 +55,7 @@ export function GroupPage() {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if (document.querySelector('[aria-modal="true"]')) return;
       const target = event.target as HTMLElement | null;
       const typing =
         target instanceof HTMLInputElement ||
