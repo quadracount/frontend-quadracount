@@ -222,7 +222,7 @@
 }
 
 .qc-section__card {
-  overflow: hidden;
+  overflow-x: auto;
 }
 
 .qc-card--padded {
