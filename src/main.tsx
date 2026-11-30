@@ -6,7 +6,9 @@ import "./styles/app.css";
 import App from "./App.tsx";
 import { AuthProvider } from "./auth/AuthProvider";
 import { apolloClient } from "./graphql/client";
+import { applyTheme, getSavedTheme } from "./lib/theme";
 
+applyTheme(getSavedTheme());
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <ApolloProvider client={apolloClient}>

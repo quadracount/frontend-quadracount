@@ -1,8 +1,10 @@
+import { useState } from "react";
 import { useQuery } from "@apollo/client/react";
 import { NavLink } from "react-router-dom";
 import { useAuth } from "../auth/authContext";
 import { MY_BALANCES, MY_GROUPS, POLL_MS } from "../graphql/operations";
 import { balanceTone, formatSignedCompact } from "../lib/money";
+import { applyTheme, getSavedTheme, type Theme } from "../lib/theme";
 import { Avatar } from "./Avatar";
 
 function Logo() {
@@ -23,6 +25,25 @@ function Logo() {
       </svg>
       <span className="qc-logo__text">quadracount</span>
     </span>
+  );
+}
+
+function ThemeToggle() {
+  const [theme, setTheme] = useState<Theme>(getSavedTheme);
+  const next: Theme = theme === "dark" ? "light" : "dark";
+
+  return (
+    <button
+      type="button"
+      className="qc-sidebar__new"
+      onClick={() => {
+        applyTheme(next);
+        setTheme(next);
+      }}
+    >
+      <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
+      {theme === "dark" ? "Modo claro" : "Modo oscuro"}
+    </button>
   );
 }
 
@@ -88,6 +109,7 @@ export function Sidebar({
         <button type="button" className="qc-sidebar__new" onClick={onCreateGroup}>
           <span aria-hidden="true">+</span> Nuevo grupo
         </button>
+        <ThemeToggle />
       </nav>
 
       {currentUser && (
