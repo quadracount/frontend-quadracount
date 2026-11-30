@@ -39,7 +39,15 @@ pnpm install --frozen-lockfile
 pnpm dev          # http://localhost:5173, con el BFF en localhost:3000
 ```
 
-Antes de hacer push: `pnpm run lint && pnpm build`.
+Antes de hacer push: `pnpm run lint && pnpm test && pnpm build`.
+
+## Tests
+
+```bash
+pnpm test    # Vitest con coverage; falla si queda bajo 80% de líneas
+```
+
+Los tests montan la app completa (rutas, Apollo, sesión) y solo reemplazan la red: `src/test/fakeBff.ts` responde como el BFF ejecutando cada consulta con su schema real (`src/test/schema.graphql`, copia de `bff-gateway/schema.gql`) contra datos en memoria. Si el frontend pide un campo que el BFF no tiene, el test falla. Al cambiar el schema del BFF hay que copiarlo de nuevo.
 
 ## Docker
 
