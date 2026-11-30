@@ -12,6 +12,15 @@
   --qc-debt-text: #b0481f;
   --qc-debt-bar: #e8956a;
   --qc-assistant: #fbe3a6;
+  --qc-on-primary: #fff;
+  --qc-hover-soft: rgba(255, 253, 248, 0.6);
+  --qc-btn-hover-bg: #fff;
+  --qc-btn-hover-border: #cfc7b6;
+  --qc-tabs-bg: #eae5da;
+  --qc-debt-soft: #fbeae2;
+  --qc-backdrop: rgba(28, 27, 24, 0.35);
+  --qc-shadow-sm: 0 1px 2px rgba(28, 27, 24, 0.08);
+  --qc-shadow-lg: 0 18px 48px rgba(28, 27, 24, 0.18);
 
   --qc-radius: 12px;
   --qc-radius-sm: 8px;
@@ -21,6 +30,34 @@
   --qc-font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --qc-primary: #7cc4b4;
+  --qc-primary-hover: #9ad3c6;
+  --qc-bg: #171614;
+  --qc-card: #211f1c;
+  --qc-sidebar: #1c1b18;
+  --qc-border: #34312c;
+  --qc-text: #ece8e0;
+  --qc-text-muted: #a39d92;
+  --qc-credit-text: #6fcfb9;
+  --qc-credit-bar: #2f9c86;
+  --qc-debt-text: #f0a07c;
+  --qc-debt-bar: #c8714a;
+  --qc-assistant: #4a3d1c;
+
+  --qc-on-primary: #0f1f1c;
+  --qc-hover-soft: rgba(255, 255, 255, 0.05);
+  --qc-btn-hover-bg: #2a2824;
+  --qc-btn-hover-border: #4a463f;
+  --qc-tabs-bg: #2a2824;
+  --qc-debt-soft: #3a221a;
+  --qc-backdrop: rgba(0, 0, 0, 0.6);
+  --qc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --qc-shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.5);
+
+  color-scheme: dark;
 }
 
 *,
@@ -136,8 +173,8 @@ textarea {
 }
 
 .qc-btn:hover:not(:disabled) {
-  background: #fff;
-  border-color: #cfc7b6;
+  background: var(--qc-btn-hover-bg);
+  border-color: var(--qc-btn-hover-border);
 }
 
 .qc-btn:disabled {
@@ -148,7 +185,7 @@ textarea {
 .qc-btn--primary {
   background: var(--qc-primary);
   border-color: var(--qc-primary);
-  color: #fff;
+  color: var(--qc-on-primary);
 }
 
 .qc-btn--primary:hover:not(:disabled) {
@@ -278,7 +315,7 @@ textarea {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(28, 27, 24, 0.35);
+  background: var(--qc-backdrop);
 }
 
 .qc-dialog {
@@ -288,7 +325,7 @@ textarea {
   background: var(--qc-card);
   border: 1px solid var(--qc-border);
   border-radius: var(--qc-radius);
-  box-shadow: 0 18px 48px rgba(28, 27, 24, 0.18);
+  box-shadow: var(--qc-shadow-lg);
 }
 
 .qc-dialog__body {
@@ -319,12 +356,12 @@ textarea {
 }
 
 .qc-notice--debt {
-  background: #fbeae2;
+  background: var(--qc-debt-soft);
   color: var(--qc-debt-text);
 }
 
 .qc-notice--error {
-  background: #fbeae2;
+  background: var(--qc-debt-soft);
   color: var(--qc-debt-text);
   font-size: 14px;
 }

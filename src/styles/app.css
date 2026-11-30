@@ -69,12 +69,12 @@
 }
 
 .qc-sidebar__link:hover {
-  background: rgba(255, 253, 248, 0.6);
+  background: var(--qc-hover-soft);
 }
 
 .qc-sidebar__link.active {
   background: var(--qc-card);
-  box-shadow: 0 1px 2px rgba(28, 27, 24, 0.06);
+  box-shadow: var(--qc-shadow-sm);
 }
 
 .qc-sidebar__heading {
@@ -122,7 +122,7 @@
 }
 
 .qc-sidebar__new:hover {
-  background: rgba(255, 253, 248, 0.6);
+  background: var(--qc-hover-soft);
   color: var(--qc-text);
 }
 
@@ -259,7 +259,7 @@
 .qc-tabs--pill {
   gap: 2px;
   padding: 3px;
-  background: #eae5da;
+  background: var(--qc-tabs-bg);
   border-radius: 9px;
 }
 
@@ -276,7 +276,7 @@
   background: var(--qc-card);
   color: var(--qc-text);
   font-weight: 500;
-  box-shadow: 0 1px 2px rgba(28, 27, 24, 0.08);
+  box-shadow: var(--qc-shadow-sm);
 }
 
 .qc-tabs--underline {
